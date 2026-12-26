@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto Market Cycles</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#080f1c;color:#edf4ff;font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:24px}
+main{width:min(980px,100%)}h1{font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.055em;line-height:1.05;margin:0 0 28px;font-weight:750}
+.card{background:#101c2d;border:1px solid #263a53;border-radius:20px;padding:clamp(16px,3vw,28px);box-shadow:0 24px 80px #0005}
+svg{display:block;width:100%;height:auto;overflow:visible}.axis{stroke:#31435a;stroke-width:1}.curve{fill:none;stroke:#5eead4;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.area{fill:url(#fill)}.marker{stroke:#fff;stroke-width:2;fill:#5eead4}.phase{font-size:14px;fill:#aebfd3;font-weight:600}.bottom{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;margin-top:18px}.status{font-size:1.05rem;font-weight:650}input{width:min(460px,100%);accent-color:#5eead4;cursor:pointer}.hint{color:#93a8c1;font-size:.82rem;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>Crypto Market Cycles</h1>
+<section class="card" aria-label="Interactive crypto market cycle chart">
+<svg viewBox="0 0 900 390" role="img" aria-label="Illustrative curve showing accumulation, bull market, distribution and bear market">
+<defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5eead4" stop-opacity=".24"/><stop offset="1" stop-color="#5eead4" stop-opacity="0"/></linearGradient></defs>
+<path class="axis" d="M55 35V320H865 M55 105H865 M55 175H865 M55 245H865"/>
+<path class="area" d="M55 285 C120 290 160 270 220 278 S300 265 350 225 S425 165 485 125 S555 65 625 62 S700 82 735 108 S790 220 865 292 L865 320H55Z"/>
+<path class="curve" d="M55 285 C120 290 160 270 220 278 S300 265 350 225 S425 165 485 125 S555 65 625 62 S700 82 735 108 S790 220 865 292"/>
+<text class="phase" x="90" y="240">ACCUMULATION</text><text class="phase" x="355" y="185">BULL MARKET</text><text class="phase" x="585" y="35">DISTRIBUTION</text><text class="phase" x="755" y="260">BEAR MARKET</text>
+<line id="guide" x1="55" y1="35" x2="55" y2="320" stroke="#fff" stroke-opacity=".35" stroke-dasharray="5 6"/>
+<circle id="point" class="marker" cx="55" cy="285" r="8"/>
+</svg>
+<div class="bottom">
+<div><div class="status" id="phase">Accumulation</div><div class="hint">Drag to explore the market cycle</div></div>
+<input id="range" type="range" min="0" max="100" value="0" aria-label="Explore market cycle">
+</div>
+</section>
+</main>
+<script>
+const slider=document.getElementById('range'), point=document.getElementById('point'), guide=document.getElementById('guide'), phase=document.getElementById('phase');
+const phases=[['Accumulation',0,25],['Bull Market',26,55],['Distribution',56,76],['Bear Market',77,100]];
+function yAt(t){const pts=[[0,285],[.12,290],[.2,278],[.3,265],[.38,225],[.48,165],[.58,125],[.68,65],[.72,62],[.78,82],[.84,108],[.92,220],[1,292]];let i=0;while(i<pts.length-2&&t>pts[i+1][0])i++;let [x1,y1]=pts[i],[x2,y2]=pts[i+1],u=(t-x1)/(x2-x1);return y1+(y2-y1)*u}
+function update(){const t=+slider.value/100,x=55+t*810,y=yAt(t);point.setAttribute('cx',x);point.setAttribute('cy',y);guide.setAttribute('x1',x);guide.setAttribute('x2',x);phase.textContent=phases.find(p=>+slider.value>=p[1]&&+slider.value<=p[2])[0]}
+slider.addEventListener('input',update);update();
+</script>
+</body>
+</html>
